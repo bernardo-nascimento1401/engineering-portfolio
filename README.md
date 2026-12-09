@@ -5,6 +5,13 @@ A responsive static portfolio website built with HTML, CSS, and JavaScript. It c
 ## Site structure
 
 - `index.html` — homepage, featured work, experience, and contact information
+- `projects/valar-test-stand.html` — graphite coolant-channel heat-transfer test stand (Valar Atomics internship)
+- `projects/hybrid-rocket-engine.html` — hybrid rocket engine CFD and analysis (Penn Jet Propulsion)
+- `projects/film-cooling.html` — film cooling of a combustor liner (MEAM 3020)
+- `projects/vawt.html` — vertical-axis wind turbine (MEAM 3470)
+- `projects/man-overboard.html` — Man Overboard rescue drones (Philly 250 Maritime Defense Hackathon)
+- `projects/butane-rocket.html` — butane rocket targeting (MEAM 2480)
+- `projects/water-tower.html` — gravity-fed water tower (MEAM 3470)
 - `projects/carbon-fiber.html` — autonomous carbon-fiber layup and IntelliDrape research poster
 - `projects/rocketry.html` — high-powered rocket structures
 - `projects/turbojet.html` — hydrogen micro-turbojet nozzle and fuel-system work
@@ -13,6 +20,7 @@ A responsive static portfolio website built with HTML, CSS, and JavaScript. It c
 - `projects/titan-aircraft.html` — aircraft-on-Titan analysis with embedded PDF
 - `assets/images/` — website images
 - `assets/documents/` — research poster and Titan paper PDF
+- `assets/videos/` — short demo clips (wind-turbine run, drone simulation, film-cooling CFD)
 - `styles.css` — all site styling
 - `script.js` — navigation, scroll reveals, and email-copy buttons
 

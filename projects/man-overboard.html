@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Man Overboard: a search-and-rescue drone system built at the Philly 250 Maritime Defense Hackathon. Bernardo Nascimento designed the life-ring release mechanism and printed spare propellers.">
+  <title>Man Overboard Rescue Drones | Bernardo Nascimento</title>
+  <link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script>
+</head>
+<body class="project-page">
+<header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="../index.html">Bernardo <span>Nascimento</span></a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button><div class="nav-links"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a class="nav-cta" href="../index.html#contact">Contact</a></div></nav></header>
+<main>
+
+<section class="project-hero">
+  <div class="project-hero-inner container">
+    <a class="back-link" href="../index.html#work">← Back to all work</a>
+    <p class="eyebrow">Philly 250 Maritime Defense Hackathon · March 2026</p>
+    <h1>Man Overboard Rescue Drones</h1>
+    <p class="lead">In one weekend, our team built drones that can be launched from an aircraft carrier to find a sailor who has fallen overboard and drop them a life ring. I designed and built the life-ring release mechanism.</p>
+    <div class="project-meta-row">
+      <div class="project-meta"><span>Event</span><strong>Philly 250 Maritime Defense Hackathon</strong></div>
+      <div class="project-meta"><span>Dates</span><strong>March 27–29, 2026</strong></div>
+      <div class="project-meta"><span>My role</span><strong>Release mechanism · Spare props</strong></div>
+      <div class="project-meta"><span>Methods</span><strong>CAD · Laser cutting · 3D printing</strong></div>
+    </div>
+    <div class="project-hero-media">
+      <img src="../assets/images/mob-field.jpg" alt="Rescue drone on the team's launch platform outdoors">
+      <div class="stack"><img src="../assets/images/mob-release-closeup.jpg" alt="Laser-cut release mechanism clamped to the drone's landing-gear leg"><img src="../assets/images/mob-thermal.jpg" alt="Thermal camera image of a person in the frame"></div>
+    </div>
+  </div>
+</section>
+
+<section class="project-body"><div class="case-grid container">
+  <aside class="case-aside"><h3>Project sections</h3><ul><li><a href="#problem">The problem</a></li><li><a href="#system">The system</a></li><li><a href="#release">Release mechanism</a></li><li><a href="#props">Spare propellers</a></li><li><a href="#sim">Simulation</a></li></ul><div class="aside-tags"><span class="tag">CAD</span><span class="tag">Laser Cutting</span><span class="tag">3D Printing</span><span class="tag">Servo Actuation</span><span class="tag">Drones</span></div></aside>
+  <div class="case-main">
+
+    <section class="case-section reveal" id="problem"><span class="section-no">01 · THE PROBLEM</span><h2>71.9% of Navy man-overboard casualties were fatal.</h2><p>A retrospective study of U.S. Navy shipboard mishaps from 1970 to 2020 found man overboard among the deadliest kinds of accident, with most casualties ending in death. Someone in the water needs to be found, and given something to float on, as fast as possible.</p><p class="note">Source: retrospective study of mishaps recorded by the Naval Safety Command aboard active-duty U.S. Navy ships, 1970–2020, <em>Journal of Trauma and Acute Care Surgery</em>.</p></section>
+
+    <section class="case-section reveal" id="system"><span class="section-no">02 · THE SYSTEM</span><h2>What the team built in 48 hours.</h2><p>Our submission was a team of drones designed to be quick to deploy and quick to build. They search with both a thermal and an RGB camera, drop a life ring automatically once the sailor is found, and coordinate with each other to save battery while keeping one drone over the sailor.</p>
+      <div class="figure-grid"><figure class="figure"><img src="../assets/images/mob-drone.jpg" alt="Assembled rescue drone on a workbench"><figcaption>One of the rescue drones during assembly.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/mob-detection.jpg" alt="Thermal and RGB camera feeds with a detection threshold"><figcaption>Thermal and RGB camera feeds used for detection.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="release"><span class="section-no">03 · RELEASE MECHANISM</span><h2>Dropping the life ring on command.</h2><p>I designed the release mechanism in CAD and laser-cut it from MDF. It's a compact box that clamps onto one of the drone's landing-gear legs. A string holding the life ring loops over a hook. When the sailor is found, a servo mounted on the box pushes the hook until the string slips off and the ring falls.</p><p>Because it clamps onto the existing leg, it needed no changes to the airframe. It's light, and quick and cheap to remake.</p>
+      <div class="contribution-box"><h3>My contribution</h3><ul class="contribution-list"><li>Designed the release mechanism in CAD around the drone's landing-gear leg.</li><li>Laser-cut and assembled it from MDF.</li><li>Integrated the servo that pushes the hook to release the string.</li><li>3D-printed large spare propellers as backups for testing.</li></ul></div>
+      <div class="figure-grid"><figure class="figure"><img src="../assets/images/mob-release-ring.jpg" alt="Life ring hanging under the drone from the release mechanism"><figcaption>The life ring held under the drone, ready to drop.</figcaption></figure><figure class="figure"><img src="../assets/images/mob-release-side.jpg" alt="Side view of the release mechanism and servo"><figcaption>The mechanism and its servo on the landing-gear leg.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="props"><span class="section-no">04 · SPARE PROPELLERS</span><h2>Backups so testing didn't stop.</h2><p>A broken propeller can end a hackathon. I 3D-printed spare large propellers so that if we damaged one during testing, we could swap it and keep going.</p>
+      <figure class="figure"><img class="tall" src="../assets/images/mob-props.jpg" alt="3D-printed propeller mounted on the drone arm"><figcaption>A 3D-printed spare propeller on the drone.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="sim"><span class="section-no">05 · SIMULATION &amp; DEMO</span><h2>Testing the search in simulation.</h2><p>The team tested the search with three simulated drones in Gazebo, with heat sources on the water standing in for people, then monitored the drones together in QGroundControl.</p>
+      <figure class="figure"><video controls muted playsinline preload="metadata" poster="../assets/images/mob-swarm-sim-poster.jpg"><source src="../assets/videos/mob-swarm-sim.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption>Simulated drones searching for heat sources in Gazebo, then shown together in QGroundControl.</figcaption></figure>
+      <figure class="figure"><img src="../assets/images/mob-team.jpg" alt="The team with the drone and launch platform"><figcaption>The team at the hackathon.</figcaption></figure>
+    </section>
+
+  </div>
+</div></section>
+<section class="project-next"><a href="butane-rocket.html"><div class="project-next-inner container"><div><small>Next project</small><h2>Butane Rocket Targeting</h2></div><span class="next-circle">→</span></div></a></section>
+
+</main>
+<footer class="footer"><div class="footer-inner container"><span>© 2026 Bernardo Nascimento</span><span>Mechanical Engineering · University of Pennsylvania</span></div></footer>
+</body></html>

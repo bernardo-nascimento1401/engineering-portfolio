@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Film cooling of a combustor liner, simulated in ANSYS Fluent for a MEAM 3020 fluid mechanics final project: coolant jets through a perforated steel sleeve protecting it from 1,570 K combustion products.">
+  <title>Film Cooling a Combustor Liner | Bernardo Nascimento</title>
+  <link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script>
+</head>
+<body class="project-page">
+<header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="../index.html">Bernardo <span>Nascimento</span></a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button><div class="nav-links"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a class="nav-cta" href="../index.html#contact">Contact</a></div></nav></header>
+<main>
+
+<section class="project-hero">
+  <div class="project-hero-inner container">
+    <a class="back-link" href="../index.html#work">← Back to all work</a>
+    <p class="eyebrow">MEAM 3020 · Fall 2026</p>
+    <h1>Film Cooling a Combustor Liner</h1>
+    <p class="lead">For our fluid mechanics final project, we simulated how cool air bleeding through rows of holes protects the combustor liner of Penn Jet Propulsion's hydrogen engine from 1,570 K combustion products.</p>
+    <div class="project-meta-row">
+      <div class="project-meta"><span>Team</span><strong>3 students</strong></div>
+      <div class="project-meta"><span>Tool</span><strong>ANSYS Fluent 2026 R1</strong></div>
+      <div class="project-meta"><span>Hot gas</span><strong>~1,570 K at ~218 m/s</strong></div>
+      <div class="project-meta"><span>Cooled wall</span><strong>797–918 K</strong></div>
+    </div>
+    <div class="project-hero-media">
+      <img class="contain" src="../assets/images/film-sleeve-wall.jpg" alt="Wall temperature on the perforated steel sleeve">
+      <div class="stack"><img src="../assets/images/film-chamber-pathlines.jpg" alt="Pathlines through the full annular chamber colored by temperature"><img src="../assets/images/film-cross-section.jpg" alt="Lengthwise temperature slice showing the cool film along the sleeve"></div>
+    </div>
+  </div>
+</section>
+
+<section class="project-body"><div class="case-grid container">
+  <aside class="case-aside"><h3>Project sections</h3><ul><li><a href="#problem">The problem</a></li><li><a href="#setup">Simulation setup</a></li><li><a href="#jets">How the jets behave</a></li><li><a href="#film">How the film decays</a></li><li><a href="#wall">Wall temperature</a></li><li><a href="#limits">Limits</a></li></ul><div class="aside-tags"><span class="tag">ANSYS Fluent</span><span class="tag">Conjugate Heat Transfer</span><span class="tag">Film Cooling</span><span class="tag">Boundary Layers</span></div></aside>
+  <div class="case-main">
+
+    <section class="case-section reveal" id="problem"><span class="section-no">01 · THE PROBLEM</span><h2>Gas hotter than the wall can handle.</h2><p>The combustor of Penn Jet Propulsion's <a href="turbojet.html">hydrogen micro-turbojet</a> holds hot combustion products. Stainless steel loses most of its strength and oxidizes well below its melting point, so the liner can't simply sit in that gas. Film cooling is the standard fix: cooler air bleeds through rows of small holes in the wall and forms a thin protective layer between the hot gas and the metal.</p><p>The assignment was a 3-minute video explaining a fluid-mechanics phenomenon with a visualization we made ourselves. We used the engine's geometry to run new simulations of film cooling.</p>
+      <div class="stats-band"><div class="stat-card"><strong>797–918 K</strong><span>Cooled sleeve wall</span></div><div class="stat-card"><strong>I ≈ 0.03</strong><span>Momentum-flux ratio</span></div><div class="stat-card"><strong>0.51–0.61</strong><span>Overall cooling effectiveness</span></div></div>
+    </section>
+
+    <section class="case-section reveal" id="setup"><span class="section-no">02 · SIMULATION SETUP</span><h2>Two steady conjugate models.</h2><p>We ran two steady simulations in ANSYS Fluent 2026 R1, both including the steel walls so the wall temperature comes out of the solution:</p>
+      <div class="contribution-box"><h3>The models</h3><ul class="contribution-list"><li><strong>Isolated sleeve:</strong> a perforated steel tube with room-temperature coolant air inside and hot gas flowing outside.</li><li><strong>Full annular chamber:</strong> the hot annulus between a perforated outer liner and the inner sleeve.</li><li>Hot inlet set as burned products, about 1,570 K with 0.12 water-vapor mass fraction. Nothing burns in the model.</li><li>Coolant air at about 293 K, bleeding through short holes drilled straight through the wall.</li></ul></div>
+      <figure class="figure"><video controls muted loop playsinline preload="metadata" poster="../assets/images/film-chamber-pathlines-poster.jpg"><source src="../assets/videos/film-chamber-pathlines.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption>Pathlines through the full annular chamber, colored by temperature: coolant (blue) enters through the liner holes into the hot annulus (red).</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="jets"><span class="section-no">03 · HOW THE JETS BEHAVE</span><h2>Dense coolant, gentle jets.</h2><p>Two ratios decide how a coolant jet behaves.¹ The blowing ratio M compares the coolant's mass flux with the hot gas's, which sets how much coolant reaches the wall. The momentum-flux ratio I compares how hard the jet pushes out with how hard the crossflow pushes it sideways, which sets whether the jet stays on the wall. Jets stay attached below I ≈ 0.4 and lift off fully above about 0.8.</p>
+      <div class="equation">M = ρ<sub>c</sub>U<sub>c</sub> / ρ<sub>∞</sub>U<sub>∞</sub> ≈ 0.42 &nbsp;&nbsp;·&nbsp;&nbsp; I = ρ<sub>c</sub>U<sub>c</sub><sup>2</sup> / ρ<sub>∞</sub>U<sub>∞</sub><sup>2</sup> = M<sup>2</sup> / DR ≈ 0.03<small>The coolant is about 5.8 times denser than the 1,570 K gas, so it carries a lot of mass at only ~15 m/s.</small></div>
+      <p>Because the cold coolant is so much denser than the hot gas, we inject plenty of it with very little momentum. I is about 0.03, more than ten times below the lift-off point, so the fast hot stream (about 218 m/s) bends each jet flat against the wall almost as soon as it leaves the hole.</p>
+      <figure class="figure"><video controls muted loop playsinline preload="metadata" poster="../assets/images/film-near-hole-poster.jpg"><source src="../assets/videos/film-near-hole.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption>Close-up at one hole: the coolant jet turns over into the hot stream and hugs the wall.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="film"><span class="section-no">04 · HOW THE FILM DECAYS</span><h2>The film slowly swallows hot gas.</h2><p>Once a row's jets merge, the film behaves like a turbulent boundary layer that starts as pure coolant and grows by pulling in hot gas.² Film effectiveness η is the coolant's share of that layer, so it falls downstream, roughly as x<sup>−0.8</sup>, until the next row of holes tops it back up.</p>
+      <div class="equation">η = (T<sub>∞</sub> − T<sub>aw</sub>) / (T<sub>∞</sub> − T<sub>c</sub>) ≈ ṁ<sub>c</sub> / (ṁ<sub>c</sub> + ṁ<sub>e</sub>)<small>Coolant mass flow ṁ<sub>c</sub> against entrained hot-gas flow ṁ<sub>e</sub>.</small></div>
+      <figure class="figure"><video controls muted loop playsinline preload="metadata" poster="../assets/images/film-cross-section-flow-poster.jpg"><source src="../assets/videos/film-cross-section-flow.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption>Pathlines along the perforated wall, colored by temperature: coolant leaving each row of holes and mixing into the hot stream.</figcaption></figure>
+      <div class="figure-grid"><figure class="figure"><img class="contain" src="../assets/images/film-velocity.jpg" alt="Velocity magnitude in a lengthwise slice"><figcaption>Velocity: fast hot gas outside, slower coolant inside the sleeve.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/film-tke.jpg" alt="Turbulent kinetic energy showing the mixing layer growing along the sleeve"><figcaption>Turbulent kinetic energy: the mixing layer grows along the wall.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="wall"><span class="section-no">05 · WALL TEMPERATURE</span><h2>Cooling builds row by row.</h2><p>The conjugate wall-temperature map shows the sleeve between 797 and 918 K, far below the 1,570 K gas, for an overall cooling effectiveness of about 0.51–0.61. The pattern matches the theory: cooling builds up as each row adds coolant, then the metal warms again past the last row as the film is swallowed by hot gas.</p>
+      <figure class="figure"><img class="contain" src="../assets/images/film-sleeve-wall.jpg" alt="Sleeve wall temperature map from 797 to 918 K"><figcaption>Sleeve wall temperature: coolest around the middle rows, warming again past the last row.</figcaption></figure>
+      <figure class="figure"><img class="contain" src="../assets/images/film-chamber-temp.jpg" alt="Temperature slice through the full annular chamber"><figcaption>Temperature slice through the full chamber: the hot annulus between the outer liner (top) and the inner sleeve.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="limits"><span class="section-no">06 · LIMITS</span><h2>Why a real liner would run hotter.</h2><p>The model doesn't burn anything; it treats the hot inlet as already-burned products at 1,570 K, while a real hydrogen–air flame can reach about 2,400 K. Real combustors are also far more turbulent than our prescribed inlet, and higher turbulence mixes hot gas into the film faster. Both effects mean a real liner would likely run hotter than our results.</p>
+      <p class="note">¹ Bogard &amp; Thole, J. Propul. Power (2006). ² Stollery &amp; El-Ehwany, Int. J. Heat Mass Transf. (1965).</p>
+    </section>
+
+  </div>
+</div></section>
+<section class="project-next"><a href="man-overboard.html"><div class="project-next-inner container"><div><small>Next project</small><h2>Man Overboard Rescue Drones</h2></div><span class="next-circle">→</span></div></a></section>
+
+</main>
+<footer class="footer"><div class="footer-inner container"><span>© 2026 Bernardo Nascimento</span><span>Mechanical Engineering · University of Pennsylvania</span></div></footer>
+</body></html>

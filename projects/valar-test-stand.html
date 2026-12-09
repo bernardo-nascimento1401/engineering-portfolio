@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Graphite coolant-channel heat-transfer test stand built by Bernardo Nascimento during a mechanical engineering internship at Valar Atomics: design, sourcing, instrumentation, software, modeling, and testing.">
+  <title>Graphite Coolant-Channel Test Stand | Bernardo Nascimento</title>
+  <link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script>
+</head>
+<body class="project-page">
+<header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="../index.html">Bernardo <span>Nascimento</span></a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button><div class="nav-links"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a class="nav-cta" href="../index.html#contact">Contact</a></div></nav></header>
+<main>
+
+<section class="project-hero">
+  <div class="project-hero-inner container">
+    <a class="back-link" href="../index.html#work">← Back to all work</a>
+    <p class="eyebrow">Valar Atomics · Mechanical Engineering Internship</p>
+    <h1>Graphite Coolant-Channel Test Stand</h1>
+    <p class="lead">My main project as a mechanical engineering intern at Valar Atomics in summer 2026: a test stand that blows compressed air through bores in a stack of heated graphite blocks to measure how well the flow carries heat away.</p>
+    <div class="project-meta-row">
+      <div class="project-meta"><span>Role</span><strong>Mechanical Engineering Intern</strong></div>
+      <div class="project-meta"><span>Dates</span><strong>May – Aug 2026</strong></div>
+      <div class="project-meta"><span>Focus</span><strong>Heat transfer · Instrumentation</strong></div>
+      <div class="project-meta"><span>Result</span><strong>Within ~15% of Gnielinski</strong></div>
+    </div>
+    <div class="project-hero-media">
+      <img src="../assets/images/valar-stand-assembled.jpg" alt="Assembled graphite test stand with the air inlet fittings at the top">
+      <div class="stack"><img class="contain" src="../assets/images/valar-stand-cad.jpg" alt="CAD model of the test stand frame holding the graphite column"><img src="../assets/images/valar-live-monitor.jpg" alt="Live test monitor software showing temperatures, pressure, and flow"></div>
+    </div>
+  </div>
+</section>
+
+<section class="project-body"><div class="case-grid container">
+  <aside class="case-aside"><h3>Project sections</h3><ul><li><a href="#overview">Overview</a></li><li><a href="#build">Design &amp; build</a></li><li><a href="#model">Modeling</a></li><li><a href="#daq">Instrumentation &amp; software</a></li><li><a href="#graphite">Graphite problems</a></li><li><a href="#investigation">Unexpected data</a></li><li><a href="#results">New method &amp; results</a></li><li><a href="#lessons">Lessons</a></li></ul><div class="aside-tags"><span class="tag">Heat Transfer</span><span class="tag">NI DAQ</span><span class="tag">Python</span><span class="tag">Excel/VBA</span><span class="tag">SolidWorks</span><span class="tag">Testing</span></div></aside>
+  <div class="case-main">
+
+    <section class="case-section reveal" id="overview"><span class="section-no">01 · OVERVIEW</span><h2>Measuring heat transfer in graphite bores.</h2><p>The stand runs compressed shop air through bores in a stack of graphite blocks heated by a cartridge heater, and measures the inlet air, outlet air, and graphite temperatures. From those readings I calculated the convective heat-transfer coefficient and Nusselt number at different Reynolds numbers, then compared them with the standard Gnielinski correlation.</p><p>I owned the stand from start to finish: sourcing parts, designing what was missing, assembling it, wiring the instruments, writing the software, running the tests, and working out why the first results didn't match theory.</p>
+      <div class="contribution-box"><h3>My contribution</h3><ul class="contribution-list"><li>Sourced the fittings, hoses, pressure regulators, gaskets, and electrical hardware needed to run the stand.</li><li>Designed parts to be machined, welded, and 3D printed, including the stand frame and instrument mounts.</li><li>Built an Excel/VBA model of the airflow and graphite heating to choose heater voltage and flow settings.</li><li>Set up the NI data-acquisition chassis and built a resistor-based interface to read a pressure transmitter.</li><li>Wrote a live monitoring program that shows temperatures, pressure, flow, and calculated Nusselt number.</li><li>Traced a large gap between measured and expected results to uneven heating, changed the stand, and wrote a new calculation method.</li></ul></div>
+      <div class="stats-band"><div class="stat-card"><strong>16</strong><span>CAD deliverables</span></div><div class="stat-card"><strong>~15%</strong><span>Agreement in turbulent flow</span></div><div class="stat-card"><strong>$1,000s</strong><span>Saved on DAQ hardware</span></div></div>
+    </section>
+
+    <section class="case-section reveal" id="build"><span class="section-no">02 · DESIGN &amp; BUILD</span><h2>Getting the stand built.</h2><p>Much of the work was making the stand physically possible. I sourced the plumbing and electrical parts myself and designed the pieces that didn't exist yet. In total I produced 16 CAD deliverables for the project: seven released engineering drawings and nine part and assembly designs for piping, flanges, instrumentation, and mounts.</p>
+      <div class="figure-grid"><figure class="figure"><img class="contain" src="../assets/images/valar-frame-cad.jpg" alt="CAD of the steel frame that holds the graphite column"><figcaption>CAD of the frame that holds the graphite column and instruments.</figcaption></figure><figure class="figure"><img src="../assets/images/valar-stand-photo.jpg" alt="Insulated graphite column wired with thermocouples on the stand"><figcaption>The insulated graphite column on the stand, wired with thermocouples.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="model"><span class="section-no">03 · MODELING</span><h2>Planning the test before running it.</h2><p>Before testing, I built a master Excel sheet that follows the compressed air from the compressor to the outlet and calculates its properties at each step. A second sheet calculates the graphite temperature needed to reach a target Reynolds number and air temperature rise. I also wrote a VBA macro that simulates the graphite heating up, so I knew how long each test would take at a given heater voltage.</p>
+      <figure class="figure"><img src="../assets/images/valar-excel-model.jpg" alt="Excel model with air properties, heat-transfer equations, and required heater specs"><figcaption>Excel model: air properties, convection and radiation losses, and the heater power and voltage needed.</figcaption></figure>
+      <figure class="figure narrow"><img class="contain" src="../assets/images/valar-heat-split.jpg" alt="Plot of heater power split versus target air temperature rise at Re 3000"><figcaption>Predicted heater power split against target air temperature rise, used to choose test settings.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="daq"><span class="section-no">04 · INSTRUMENTATION &amp; SOFTWARE</span><h2>Reading pressure with a thermocouple card.</h2><p>The NI chassis in-house only had thermocouple input cards, not pressure cards. Instead of spending thousands of dollars on a pressure-specific card, I read the pressure transmitter's current output as a voltage drop across a resistor. I confirmed with the supplier that the transmitter's current scales linearly with pressure, so the voltage converts straight into a pressure reading.</p><p>I then wrote a live monitoring program that continuously updates pressure, temperature, airflow, and the calculated Nusselt number. It also shows how much each reading has changed over the last five minutes, so I could tell when the stand had reached steady state before recording data.</p>
+      <div class="figure-grid"><figure class="figure"><img src="../assets/images/valar-daq-setup.jpg" alt="NI chassis wired to a laptop on the bench"><figcaption>Bench setup while troubleshooting the NI chassis.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/valar-live-monitor.jpg" alt="Live test monitor showing readings and 30-minute trend plots"><figcaption>Live monitor with readings and 30-minute trends to confirm steady state.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="graphite"><span class="section-no">05 · GRAPHITE PROBLEMS</span><h2>Working around the graphite.</h2><p>The graphite blocks caused two practical problems. The heater-rod holes came out smaller than specified, and the block faces were not flat enough to seal against each other, so air leaked out between blocks. I measured the leakage at different flow rates and tracked it as we improved the sealing.</p>
+      <div class="figure-grid"><figure class="figure"><img src="../assets/images/valar-graphite-surface.jpg" alt="Close-up of a graphite block face"><figcaption>Graphite block faces that weren't flat enough to seal.</figcaption></figure><figure class="figure"><img src="../assets/images/valar-graphite-seal.jpg" alt="Inlet fitting seated on the top graphite block"><figcaption>Inlet fitting seated on the top of the graphite stack.</figcaption></figure></div>
+      <figure class="figure"><img class="contain" src="../assets/images/valar-leak-plot.jpg" alt="Leak fraction versus airflow for different sealing setups"><figcaption>Leak fraction against airflow, tracking progress as the sealing improved.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="investigation"><span class="section-no">06 · UNEXPECTED DATA</span><h2>When the numbers came out wrong.</h2><p>The first results were well off. The air consistently heated up by at most half as much as expected, and the calculated Nusselt number was about 3 times too small at high flow and up to 26 times too small at low flow.</p><p>The calculation relied on one key assumption: that graphite conducts heat so well that the bore wall stays at one temperature along its length. A Biot-number check supported that, so I designed an experiment to test it directly. The bottom graphite block heated much more slowly than the top one. The heater rod only reached a few inches into the last block, so the bottom of the stack was being heated poorly, and the single-wall-temperature assumption didn't hold.</p>
+      <figure class="figure narrow"><img class="contain" src="../assets/images/valar-block-temps.jpg" alt="Top and bottom graphite block temperature over time"><figcaption>Top block (blue) against bottom block (orange) while heating: the bottom block barely warms.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="results"><span class="section-no">07 · NEW METHOD &amp; RESULTS</span><h2>A new calculation and results that match.</h2><p>I changed the stand and replaced the single-wall-temperature calculation with a slice-by-slice model of the graphite and bore. It splits the stack into many slices, tracks heat from the heater into the graphite, along the column, out through the bore into the air, and out to the room, then solves for the heat-transfer coefficient using only the measured top and bottom graphite temperatures.</p>
+      <div class="figure-grid"><figure class="figure"><img src="../assets/images/valar-stand-fix.jpg" alt="Modified fittings on the test stand"><figcaption>Changes to the stand during the investigation.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/valar-slice-solver.jpg" alt="Slice model solver showing temperatures along the graphite and the resulting Nusselt number"><figcaption>The slice-model solver: measured inputs on the left, predicted wall and air temperatures along the stack on the right.</figcaption></figure></div>
+      <p>With the new method, the results largely followed the Gnielinski predictions. Once the flow settled into turbulence, the error dropped to within about 15%, which is good for a model that uses only two graphite temperatures. The large error near Re = 2,000 can be explained by entrance effects and turbulence from the gaps at the gaskets between blocks. The error between Re ≈ 4,000 and 6,000 fits relaminarization: as the air heats up its viscosity rises, and the flow can start behaving like laminar flow again, which matches published work by Chu, Laurien, and McEligot in this range.</p>
+      <figure class="figure narrow"><img class="contain" src="../assets/images/valar-nusselt-results.jpg" alt="Measured Nusselt number against Gnielinski correlation versus Reynolds number"><figcaption>Measured Nusselt number (blue) against the Gnielinski correlation (orange) across Reynolds number.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="lessons"><span class="section-no">08 · LESSONS</span><h2>What I'd change next time.</h2><p>Based on what the testing showed, I recommended a wider bore, self-sealing or more precisely machined graphite blocks, more temperature measurements at regular intervals along the graphite, a heater rod that runs the full length of the stack, and thermocouples placed directly in the exiting air, closer to the bore outlet.</p><div class="callout">The most valuable part of this project was the debugging: finding the one assumption that was wrong, designing a test to prove it, and rebuilding the analysis around what the stand could actually measure.</div></section>
+
+  </div>
+</div></section>
+<section class="project-next"><a href="hybrid-rocket-engine.html"><div class="project-next-inner container"><div><small>Next project</small><h2>Hybrid Rocket Engine CFD</h2></div><span class="next-circle">→</span></div></a></section>
+
+</main>
+<footer class="footer"><div class="footer-inner container"><span>© 2026 Bernardo Nascimento</span><span>Mechanical Engineering · University of Pennsylvania</span></div></footer>
+</body></html>

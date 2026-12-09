@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Butane-powered bottle rocket for MEAM 2480: carbon-fiber nosecone, CFD, a thermodynamic and flight simulation, and an optimizer that picks launch settings to hit a target through a window.">
+  <title>Butane Rocket Targeting | Bernardo Nascimento</title>
+  <link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script>
+</head>
+<body class="project-page">
+<header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="../index.html">Bernardo <span>Nascimento</span></a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button><div class="nav-links"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a class="nav-cta" href="../index.html#contact">Contact</a></div></nav></header>
+<main>
+
+<section class="project-hero">
+  <div class="project-hero-inner container">
+    <a class="back-link" href="../index.html#work">← Back to all work</a>
+    <p class="eyebrow">MEAM 2480 · Spring 2026</p>
+    <h1>Butane Rocket Targeting</h1>
+    <p class="lead">A 2-liter bottle rocket powered by butane and water that had to fly through a window and land on a target. We built a light, stable rocket and a simulation that picks the water, butane, and launch angle for any target.</p>
+    <div class="project-meta-row">
+      <div class="project-meta"><span>Team</span><strong>4 students</strong></div>
+      <div class="project-meta"><span>Target</span><strong>22 m through a 5.9–6.9 m window</strong></div>
+      <div class="project-meta"><span>Methods</span><strong>CFD · Composites · Python</strong></div>
+      <div class="project-meta"><span>Best launch</span><strong>~24 m</strong></div>
+    </div>
+    <div class="project-hero-media">
+      <img src="../assets/images/butane-assembly.jpg" alt="Team preparing the bottle rocket for launch">
+      <div class="stack"><img src="../assets/images/butane-render.jpg" alt="Render of the rocket with carbon-fiber nosecone and MDF fins"><img src="../assets/images/butane-pressure-cfd.jpg" alt="CFD pressure contour around the rocket"></div>
+    </div>
+  </div>
+</section>
+
+<section class="project-body"><div class="case-grid container">
+  <aside class="case-aside"><h3>Project sections</h3><ul><li><a href="#overview">Overview</a></li><li><a href="#rocket">Rocket design</a></li><li><a href="#model">Flight model</a></li><li><a href="#optimizer">Optimizer</a></li><li><a href="#calibration">Calibration</a></li><li><a href="#results">Launch day</a></li></ul><div class="aside-tags"><span class="tag">CFD</span><span class="tag">OpenRocket</span><span class="tag">Carbon Fiber</span><span class="tag">Python</span><span class="tag">Thermodynamics</span></div></aside>
+  <div class="case-main">
+
+    <section class="case-section reveal" id="overview"><span class="section-no">01 · OVERVIEW</span><h2>Hitting a target on demand.</h2><p>On launch day each team was given a target distance and a window to fly through, and had limited time to choose launch settings. That meant the rocket had to fly consistently, and the model had to turn a target into settings quickly. This lab built on an earlier version of the rocket and model from the previous lab.</p><p>I worked with David Vexler, Winston Shen, and Ethan Liu.</p>
+      <div class="stats-band"><div class="stat-card"><strong>240 g</strong><span>Empty mass</span></div><div class="stat-card"><strong>~35 s</strong><span>Optimizer run time</span></div><div class="stat-card"><strong>78.6</strong><span>Launch-day score</span></div></div>
+    </section>
+
+    <section class="case-section reveal" id="rocket"><span class="section-no">02 · ROCKET DESIGN</span><h2>Light, streamlined, and stable.</h2><p>The nosecone is two plies of carbon fiber laid up on 3D-printed molds, which kept it to 52 g and strong enough to survive landings. A light nose also left room to add mass at the tip later if we needed to move the center of gravity forward. We checked its shape with CFD in Luminary to make sure it reduced the high-pressure zone at the front of the bottle.</p><p>The earlier rocket had four large fins sized for the worst case, with a full bottle of water. Since the bottle is almost empty by the time it leaves the launcher, we resized the fins for the empty rocket during coasting. Iterating in OpenRocket, we landed on three small right-triangle fins of ⅛ in MDF, about 40% of the old fins' mass, bolted to a 3D-printed clamp ring.</p>
+      <div class="figure-grid"><figure class="figure"><img src="../assets/images/butane-layup.jpg" alt="Wet carbon-fiber layup on a 3D-printed mold"><figcaption>Carbon-fiber wet layup on the 3D-printed mold.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/butane-fin-cad.jpg" alt="CAD of the fins mounted on a printed ring"><figcaption>Fins mounted on a 3D-printed clamp ring.</figcaption></figure></div>
+      <figure class="figure"><img class="contain" src="../assets/images/butane-openrocket.jpg" alt="OpenRocket model of the rocket"><figcaption>OpenRocket model used to size the fins.</figcaption></figure>
+      <p>Final CFD (k-ω SST turbulence model, about 750,000 cells) gave a drag coefficient of 0.627 and, from the force distribution along the body, a center of pressure 19.2 cm from the nose. The dry center of gravity, found by balancing the two sub-assemblies, was 15.2 cm from the nose, so the empty rocket is stable.</p>
+      <div class="figure-grid"><figure class="figure"><img class="contain" src="../assets/images/butane-nose-cfd.jpg" alt="Velocity contour around the nosecone"><figcaption>Velocity contour around the nosecone.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/butane-force-dist.jpg" alt="Force distribution along the rocket length"><figcaption>Force along the body, used to locate the center of pressure.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="model"><span class="section-no">03 · FLIGHT MODEL</span><h2>From bottle pressure to trajectory.</h2><p>The simulation steps through the whole flight in time. It starts with the pressure inside the bottle: air plus butane vapor, with butane evaporating toward saturation at a fitted rate and an energy balance tracking the temperature. That pressure drives water out of the nozzle, which gives the thrust and the changing mass.</p><p>The rocket is then treated as a rigid body in two dimensions. Thrust and gravity act through the center of gravity, while aerodynamic forces act at the center of pressure and create a turning moment. The model includes extra drag at angle of attack, a self-aligning moment, and a damping moment, so it predicts how the rocket pitches as well as where it goes.</p>
+    </section>
+
+    <section class="case-section reveal" id="optimizer"><span class="section-no">04 · OPTIMIZER</span><h2>Turning a target into launch settings.</h2><p>Around that simulation, the optimizer sweeps water mass, butane mass, and launch angle, with water temperature fixed at 37 °C, and scores each predicted flight with the lab's scoring formula. A coarse search with large time steps explores the whole range quickly, then the best candidates are re-run with finer steps and polished locally. It finds launch settings in about 35 seconds.</p>
+    </section>
+
+    <section class="case-section reveal" id="calibration"><span class="section-no">05 · CALIBRATION</span><h2>Calibrating against real launches.</h2><p>We ran seven test launches at settings the model chose for a spread of practice targets, filmed each one, and traced the rocket's path frame by frame in Logger Pro. A calibration script then adjusted four correction factors (nozzle discharge, drag, launch-angle bias, and evaporation time constant) until the predicted ranges best matched the measured ones.</p>
+      <figure class="figure"><img src="../assets/images/butane-tracking.jpg" alt="Launch video with tracked rocket positions"><figcaption>Tracking a test launch in Logger Pro.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="results"><span class="section-no">06 · LAUNCH DAY</span><h2>One miss, one near hit.</h2><p>For a 22 m target, the optimizer chose 622.9 g of water, 6.8 g of butane, and a 54.1° launch angle, predicting a flight through the window at 6.4 m. On the first launch, the scale re-zeroed while butane was being loaded, so we didn't know how much went in, and the rocket only reached 11.85 m. The second launch, at the same settings, went about 24 m, overshooting the target by 9% and passing just over the top of the window, for a score of 78.6.</p>
+      <div class="figure-grid"><figure class="figure"><img class="contain" src="../assets/images/butane-trajectory.jpg" alt="Desired versus estimated actual trajectory"><figcaption>Planned trajectory against our estimate of the actual flight.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/butane-sensitivity.jpg" alt="Sensitivity of score to 5% errors in each parameter"><figcaption>Sensitivity of the score to a 5% error in each parameter.</figcaption></figure></div>
+      <p>A sensitivity sweep afterward showed launch angle mattered most: being off by 2° at 54° is a 4% error. The hand-sealed launch technique and the rocket's small stability margin when full of water also added variation.</p>
+    </section>
+
+  </div>
+</div></section>
+<section class="project-next"><a href="water-tower.html"><div class="project-next-inner container"><div><small>Next project</small><h2>Gravity-Fed Water Tower</h2></div><span class="next-circle">→</span></div></a></section>
+
+</main>
+<footer class="footer"><div class="footer-inner container"><span>© 2026 Bernardo Nascimento</span><span>Mechanical Engineering · University of Pennsylvania</span></div></footer>
+</body></html>

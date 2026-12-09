@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bernardo Nascimento's engineering portfolio, featuring projects in robotics, aerospace, propulsion, electronics, and manufacturing.">
+  <meta name="description" content="Bernardo Nascimento's engineering portfolio, featuring projects in heat transfer, robotics, aerospace, propulsion, electronics, and manufacturing.">
   <title>Bernardo Nascimento | Engineering Portfolio</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
@@ -36,6 +36,7 @@
           </div>
           <div class="hero-affiliations" aria-label="Affiliations">
             <span>UPenn MEAM</span>
+            <span>Valar Atomics</span>
             <span>RWTH Aachen</span>
             <span>Penn Jet Propulsion</span>
             <span>Penn Rocketry</span>
@@ -70,15 +71,53 @@
           <div>
             <p class="eyebrow">Selected work</p>
             <h2 class="section-title">Selected engineering work.</h2>
-            <p class="section-copy">Three projects that best represent my work in robotics, rocketry, and propulsion.</p>
+            <p class="section-copy">Six projects that best represent my work in heat transfer, propulsion, robotics, energy, and rocketry.</p>
           </div>
-          <span class="section-index">01 — 03</span>
+          <span class="section-index">01 — 06</span>
         </div>
+
+        <article class="project-feature reveal">
+          <a class="project-media" href="projects/valar-test-stand.html" aria-label="View Graphite Coolant-Channel Test Stand project">
+            <img src="assets/images/valar-stand-assembled.jpg" alt="Assembled graphite heat-transfer test stand">
+            <span class="project-number">01</span>
+          </a>
+          <div class="project-content">
+            <span class="project-kicker">Valar Atomics · Mechanical Engineering Intern</span>
+            <h3>Graphite Coolant-Channel Test Stand</h3>
+            <p>At Valar Atomics, I built a test stand that measures heat transfer from heated graphite to air flowing through its bores, from sourcing and CAD to DAQ software and data analysis.</p>
+            <div class="metric-row">
+              <div class="metric"><strong>16</strong><span>CAD deliverables</span></div>
+              <div class="metric"><strong>~15%</strong><span>Match to Gnielinski in turbulent flow</span></div>
+              <div class="metric"><strong>$1,000s</strong><span>Saved on DAQ hardware</span></div>
+            </div>
+            <div class="tag-list"><span class="tag">Heat Transfer</span><span class="tag">NI DAQ</span><span class="tag">Python</span><span class="tag">Excel/VBA</span><span class="tag">SolidWorks</span></div>
+            <a class="project-link" href="projects/valar-test-stand.html">View project <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+        <article class="project-feature reveal">
+          <a class="project-media contain" href="projects/hybrid-rocket-engine.html" aria-label="View Hybrid Rocket Engine CFD project">
+            <img src="assets/images/hybrid-injector-jets.jpg" alt="CFD isosurfaces of rocket injector jets">
+            <span class="project-number">02</span>
+          </a>
+          <div class="project-content">
+            <span class="project-kicker">Penn Jet Propulsion · President, CFD &amp; Analysis</span>
+            <h3>Hybrid Rocket Engine CFD</h3>
+            <p>I ran ANSYS Fluent CFD of our nitrous-oxide hybrid engine's chamber, nozzle, and injector, which caught an overheating case joint and undersized injector holes before any hardware was fired.</p>
+            <div class="metric-row">
+              <div class="metric"><strong>3,856 N</strong><span>CFD thrust, −0.4% vs design</span></div>
+              <div class="metric"><strong>924→306 K</strong><span>Case joint with a 2 mm sleeve</span></div>
+              <div class="metric"><strong>22%</strong><span>Injector undersizing caught</span></div>
+            </div>
+            <div class="tag-list"><span class="tag">ANSYS Fluent</span><span class="tag">Heat Transfer</span><span class="tag">Python</span><span class="tag">Two-Phase Flow</span></div>
+            <a class="project-link" href="projects/hybrid-rocket-engine.html">View project <span class="arrow">→</span></a>
+          </div>
+        </article>
 
         <article class="project-feature reveal">
           <a class="project-media" href="projects/carbon-fiber.html" aria-label="View Autonomous Carbon-Fiber Layup project">
             <img src="assets/images/carbon-robot.jpg" alt="Robot working with carbon-fiber prepreg">
-            <span class="project-number">01</span>
+            <span class="project-number">03</span>
           </a>
           <div class="project-content">
             <span class="project-kicker">RWTH Aachen University · Robotics Research</span>
@@ -95,9 +134,28 @@
         </article>
 
         <article class="project-feature reveal">
+          <a class="project-media" href="projects/vawt.html" aria-label="View Vertical-Axis Wind Turbine project">
+            <img src="assets/images/vawt-demo.jpg" alt="Full-scale vertical-axis wind turbine on demo day">
+            <span class="project-number">04</span>
+          </a>
+          <div class="project-content">
+            <span class="project-kicker">MEAM 3470 · Wind Energy</span>
+            <h3>Vertical-Axis Wind Turbine</h3>
+            <p>I turned wind-tunnel tests of a small prototype into a power model and a Python optimizer that sized our full-scale turbine, gearing, and load.</p>
+            <div class="metric-row">
+              <div class="metric"><strong>6.74 W</strong><span>Demo-day peak</span></div>
+              <div class="metric"><strong>2 W</strong><span>Required output</span></div>
+              <div class="metric"><strong>34%</strong><span>Peak Cp in wind tunnel</span></div>
+            </div>
+            <div class="tag-list"><span class="tag">Python</span><span class="tag">Wind Tunnel</span><span class="tag">Curve Fitting</span><span class="tag">Optimization</span></div>
+            <a class="project-link" href="projects/vawt.html">View project <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+        <article class="project-feature reveal">
           <a class="project-media" href="projects/rocketry.html" aria-label="View High-Powered Rocket Structures project">
             <img src="assets/images/rocket-launch.jpg" alt="High-powered rocket launching at competition">
-            <span class="project-number">02</span>
+            <span class="project-number">05</span>
           </a>
           <div class="project-content">
             <span class="project-kicker">Penn High-Powered Rocketry · Structures</span>
@@ -116,7 +174,7 @@
         <article class="project-feature reveal">
           <a class="project-media contain" href="projects/turbojet.html" aria-label="View Hydrogen Micro-Turbojet project">
             <img src="assets/images/turbojet-cfd.jpg" alt="CFD contour through a converging turbojet nozzle">
-            <span class="project-number">03</span>
+            <span class="project-number">06</span>
           </a>
           <div class="project-content">
             <span class="project-kicker">Penn Jet Propulsion · Engine Team</span>
@@ -141,9 +199,25 @@
             <p class="eyebrow">Additional projects</p>
             <h2 class="section-title">More projects.</h2>
           </div>
-          <span class="section-index">04 — 06</span>
+          <span class="section-index">07 — 13</span>
         </div>
         <div class="more-grid">
+          <a class="small-project reveal" href="projects/film-cooling.html">
+            <img src="assets/images/film-sleeve-wall.jpg" alt="CFD wall temperature on a perforated film-cooled sleeve">
+            <div class="small-project-body"><span>CFD · Heat transfer</span><h3>Film Cooling a Combustor Liner</h3><p>Fluent simulations of coolant jets protecting a steel sleeve from 1,570 K combustion products.</p><b>View project →</b></div>
+          </a>
+          <a class="small-project reveal" href="projects/man-overboard.html">
+            <img src="assets/images/mob-release-ring.jpg" alt="Life ring held under a rescue drone by a laser-cut release mechanism">
+            <div class="small-project-body"><span>Hackathon · Drones</span><h3>Man Overboard Rescue Drones</h3><p>A laser-cut, servo-driven life-ring release for a search-and-rescue drone, built in one weekend.</p><b>View project →</b></div>
+          </a>
+          <a class="small-project reveal" href="projects/butane-rocket.html">
+            <img src="assets/images/butane-render.jpg" alt="Render of a butane bottle rocket with carbon-fiber nosecone">
+            <div class="small-project-body"><span>Rocketry · Simulation</span><h3>Butane Rocket Targeting</h3><p>Carbon-fiber nosecone, CFD, and a flight simulation that picks launch settings to hit a target.</p><b>View project →</b></div>
+          </a>
+          <a class="small-project reveal" href="projects/water-tower.html">
+            <img src="assets/images/tower-built.jpg" alt="Tapered dowel water tower">
+            <div class="small-project-body"><span>Fluid mechanics · Optimization</span><h3>Gravity-Fed Water Tower</h3><p>Pump and head-loss models and a nozzle optimizer for a gravity-driven water jet.</p><b>View project →</b></div>
+          </a>
           <a class="small-project reveal" href="projects/pcb.html">
             <img src="assets/images/pcb-layout.jpg" alt="Compact PCB layout for a lighthouse-tracking photodiode sensor">
             <div class="small-project-body"><span>Embedded sensing</span><h3>Micro-UAV Optical Sensor PCB</h3><p>Miniaturized photodiode signal conditioning, breadboard validation, and a 7 × 7 mm custom PCB.</p><b>View project →</b></div>
@@ -188,7 +262,8 @@
         </div>
         <div class="experience-grid">
           <div class="timeline reveal">
-            <article class="timeline-item"><span>Jan 2025 — Present</span><h3>Undergraduate Researcher</h3><p>Modular Robotics Laboratory · University of Pennsylvania</p></article>
+            <article class="timeline-item"><span>May 2026 — Aug 2026</span><h3>Mechanical Engineering Intern</h3><p>Valar Atomics · Los Angeles, CA</p></article>
+            <article class="timeline-item"><span>Jan 2025 — May 2026</span><h3>Undergraduate Researcher</h3><p>Modular Robotics Laboratory · University of Pennsylvania</p></article>
             <article class="timeline-item"><span>May 2025 — Jul 2025</span><h3>International Research Intern</h3><p>Institute of Textile Technology · RWTH Aachen University</p></article>
             <article class="timeline-item"><span>Aug 2024 — May 2028</span><h3>B.S.E. Mechanical Engineering &amp; Applied Mechanics</h3><p>University of Pennsylvania · School of Engineering and Applied Science</p></article>
             <article class="timeline-item"><span>Jun 2023</span><h3>Intern</h3><p>Sambazon, Inc.</p></article>
@@ -209,8 +284,8 @@
           <div class="email-list" aria-label="Email addresses">
             <div class="email-card">
               <span>Penn Engineering</span>
-              <a href="mailto:bnas@seas.upenn.edu?subject=Engineering%20Portfolio%20Inquiry">bnas@seas.upenn.edu</a>
-              <button class="copy-email" type="button" data-email="bnas@seas.upenn.edu">Copy</button>
+              <a href="mailto:bnasc@engineering.upenn.edu?subject=Engineering%20Portfolio%20Inquiry">bnasc@engineering.upenn.edu</a>
+              <button class="copy-email" type="button" data-email="bnasc@engineering.upenn.edu">Copy</button>
             </div>
             <div class="email-card">
               <span>Personal</span>
@@ -221,7 +296,7 @@
           <p class="email-note">Click an address to open your mail app, or use Copy if your browser does not have one configured.</p>
         </div>
         <div class="contact-actions">
-          <a class="btn btn-light" href="mailto:bnas@seas.upenn.edu?subject=Engineering%20Portfolio%20Inquiry">Email Penn address <span class="arrow">→</span></a>
+          <a class="btn btn-light" href="mailto:bnasc@engineering.upenn.edu?subject=Engineering%20Portfolio%20Inquiry">Email Penn address <span class="arrow">→</span></a>
           <a class="btn btn-outline-light" href="mailto:berniebpn@gmail.com?subject=Engineering%20Portfolio%20Inquiry">Email personal address</a>
         </div>
       </div>

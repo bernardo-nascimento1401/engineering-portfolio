@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gravity-fed water tower for MEAM 3470: pump characterization, head-loss calibration, and a Python nozzle optimizer by Bernardo Nascimento.">
+  <title>Gravity-Fed Water Tower | Bernardo Nascimento</title>
+  <link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script>
+</head>
+<body class="project-page">
+<header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="../index.html">Bernardo <span>Nascimento</span></a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button><div class="nav-links"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a class="nav-cta" href="../index.html#contact">Contact</a></div></nav></header>
+<main>
+
+<section class="project-hero">
+  <div class="project-hero-inner container">
+    <a class="back-link" href="../index.html#work">← Back to all work</a>
+    <p class="eyebrow">MEAM 3470 · Fall 2026</p>
+    <h1>Gravity-Fed Water Tower</h1>
+    <p class="lead">Pump water up a tower for a limited time, then let gravity drive a jet that pushes a puck for as long as possible. I wrote the flow models and the code that chose our nozzle.</p>
+    <div class="project-meta-row">
+      <div class="project-meta"><span>Team</span><strong>4 students</strong></div>
+      <div class="project-meta"><span>Goal</span><strong>Longest jet that still moves the puck</strong></div>
+      <div class="project-meta"><span>Methods</span><strong>Python · FEA · 3D printing</strong></div>
+      <div class="project-meta"><span>Best test</span><strong>84 in reach, ~4 min</strong></div>
+    </div>
+    <div class="project-hero-media">
+      <img src="../assets/images/tower-built.jpg" alt="Assembled tapered dowel water tower">
+      <div class="stack"><img class="contain" src="../assets/images/tower-cad.jpg" alt="CAD of the tapered tower"><img class="contain" src="../assets/images/tower-nozzle-search.jpg" alt="Nozzle geometry grid search plots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="project-body"><div class="case-grid container">
+  <aside class="case-aside"><h3>Project sections</h3><ul><li><a href="#overview">Overview</a></li><li><a href="#tower">Tower</a></li><li><a href="#pump">Pump model</a></li><li><a href="#nozzle">Nozzle losses</a></li><li><a href="#optimizer">Nozzle optimizer</a></li><li><a href="#results">Results</a></li></ul><div class="aside-tags"><span class="tag">Python</span><span class="tag">Fluid Mechanics</span><span class="tag">FEA</span><span class="tag">3D Printing</span><span class="tag">Optimization</span></div></aside>
+  <div class="case-main">
+
+    <section class="case-section reveal" id="overview"><span class="section-no">01 · OVERVIEW</span><h2>A trade-off between height and water.</h2><p>We had 150 seconds to pump water into a bucket on top of our tower. Then gravity drove the water through a hose and nozzle toward a floating puck. A taller tower gives more pressure at the nozzle but makes pumping harder, so less water reaches the top. The goal was the longest jet that could still reach and move the puck.</p><p>I worked with Selin Yardim, Sonal Sukhatme, and Zimu Yang.</p>
+      <div class="contribution-box"><h3>My contribution</h3><ul class="contribution-list"><li>Wrote the pumping simulation that predicts how much water reaches the top bucket.</li><li>Wrote the code that calibrates the hose-entrance and nozzle losses from our test data.</li><li>Wrote the draining model and the nozzle-geometry optimizer.</li><li>Designed the final nozzle CAD and the first draft of the tower CAD.</li><li>Helped run the experiments, cut dowels, and assemble the tower.</li></ul></div>
+      <div class="stats-band"><div class="stat-card"><strong>84 in</strong><span>Jet reach in full trial</span></div><div class="stat-card"><strong>17</strong><span>Nozzle calibration tests</span></div><div class="stat-card"><strong>0.245 m/s</strong><span>Velocity-fit RMSE</span></div></div>
+    </section>
+
+    <section class="case-section reveal" id="tower"><span class="section-no">02 · TOWER</span><h2>A tapered, modular tower.</h2><p>The tower narrows as it rises, from 18 in at the base by 2 in per 12 in layer, with cross-bracing to stop it twisting and 3D-printed joints so it could be built to different heights. FEA with the expected water load showed stresses far below the wood's strength, and buckling checks gave a safety factor of 1.82 on the longest dowel.</p>
+      <div class="figure-grid"><figure class="figure"><img class="contain" src="../assets/images/tower-joint-cad.jpg" alt="CAD of a 3D-printed tower joint"><figcaption>One of the 3D-printed joint designs.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/tower-fea.jpg" alt="FEA axial force plot of the tower"><figcaption>Axial forces in the tower under the water load.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="pump"><span class="section-no">03 · PUMP MODEL</span><h2>How much water reaches the top.</h2><p>From nine pumping trials, we fitted a curve relating the pump's head to its flow rate. Because the buckets taper, I first fitted their volume as a function of water depth; treating them as cylinders would have caused errors over 15%. My simulation then steps through the pumping time, updating the water level in each bucket, the head between them, and the flow rate at each step.</p>
+      <div class="equation">H = 2.5099 − 1.2182 × 10<sup>8</sup> Q<sup>2</sup><small>Fitted pump curve: head H in meters, flow rate Q in m³/s.</small></div>
+      <figure class="figure"><img class="contain" src="../assets/images/tower-hq-curve.jpg" alt="Pump head versus flow rate with fitted curve"><figcaption>Measured pump operating points and the fitted curve.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="nozzle"><span class="section-no">04 · NOZZLE LOSSES</span><h2>Calibrating losses from 17 tests.</h2><p>We ran 17 tests with no nozzle and with nine different nozzles, at different bucket heights, and measured how far the jet traveled. From the range and nozzle angle, I worked out each jet's exit velocity. I then wrote an energy equation with friction in the hose, a loss for entering the hose, and a loss for the nozzle taper that depends on its geometry, and fitted the unknown constants so the predicted velocities matched the measured ones (R² = 0.757, RMSE = 0.245 m/s).</p>
+      <figure class="figure"><img class="contain" src="../assets/images/tower-nozzle-fit.jpg" alt="Predicted versus measured jet velocity and residuals"><figcaption>Predicted against measured exit velocity for each test.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="optimizer"><span class="section-no">05 · NOZZLE OPTIMIZER</span><h2>The smallest flow that still moves the puck.</h2><p>We measured each puck's friction by tilting its platform until it slid: the red puck needed 0.196 N to move and the blue puck 0.328 N. My optimizer swept nozzle outlet diameter and taper length, and for each design checked whether the jet could reach past the middle of the pond and push hard enough on the puck. Among designs that passed, it picked the one with the lowest flow rate, so the water would last longest.</p><p>For the red puck it chose a 4.67 mm outlet and a 3.68 in taper, with a predicted 70 in reach, a force safety factor of 1.5, and 4.43 L/min. The higher-friction blue puck needed a larger 5.57 mm outlet and more flow.</p>
+      <figure class="figure"><img class="contain" src="../assets/images/tower-nozzle-search.jpg" alt="Grid search of nozzle geometry for reach and flow rate"><figcaption>Grid search over outlet diameter and taper length.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="results"><span class="section-no">06 · RESULTS</span><h2>A great trial, then a bad demo day.</h2><p>We ran out of time to print enough joints for the planned 6.5 ft tower, so we built it at 5 ft. In a full trial the day before demo day, the red-puck nozzle reached 84 in and moved the puck, draining about 13 L in roughly 4 minutes. That's 20% more reach and 25% less flow than predicted, which fits the printed outlet coming out slightly smaller than designed, about 4.1 mm by back-calculation.</p><p>On demo day, with the same tower and nozzle, the jet only reached about 10 in and the puck didn't move. With nothing else changed, the likely cause was the hose: the extra length was coiled into loops, and each loop can trap air or kink, choking the flow.</p>
+      <div class="callout">The lesson I took away: the plumbing between a good model and a good result matters as much as the model.</div>
+    </section>
+
+  </div>
+</div></section>
+<section class="project-next"><a href="pcb.html"><div class="project-next-inner container"><div><small>Next project</small><h2>Micro-UAV Optical Sensor PCB</h2></div><span class="next-circle">→</span></div></a></section>
+
+</main>
+<footer class="footer"><div class="footer-inner container"><span>© 2026 Bernardo Nascimento</span><span>Mechanical Engineering · University of Pennsylvania</span></div></footer>
+</body></html>

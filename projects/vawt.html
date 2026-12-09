@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vertical-axis wind turbine by Bernardo Nascimento for MEAM 3470: wind-tunnel testing, a fitted power-coefficient model, design optimization in Python, and a 6.74 W demo-day peak.">
+  <title>Vertical-Axis Wind Turbine | Bernardo Nascimento</title>
+  <link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script>
+</head>
+<body class="project-page">
+<header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="../index.html">Bernardo <span>Nascimento</span></a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button><div class="nav-links"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a class="nav-cta" href="../index.html#contact">Contact</a></div></nav></header>
+<main>
+
+<section class="project-hero">
+  <div class="project-hero-inner container">
+    <a class="back-link" href="../index.html#work">← Back to all work</a>
+    <p class="eyebrow">MEAM 3470 · Fall 2026</p>
+    <h1>Vertical-Axis Wind Turbine</h1>
+    <p class="lead">A wind turbine that had to make at least 2 W while pushed on a cart down a hallway. We tested a small model in a wind tunnel, built a model to scale it up, and the full-size turbine peaked at 6.74 W on demo day.</p>
+    <div class="project-meta-row">
+      <div class="project-meta"><span>Team</span><strong>3 students</strong></div>
+      <div class="project-meta"><span>Requirement</span><strong>≥ 2 W at 4 m/s</strong></div>
+      <div class="project-meta"><span>Methods</span><strong>Wind tunnel · Python · Laser cutting</strong></div>
+      <div class="project-meta"><span>Demo-day peak</span><strong>6.74 W</strong></div>
+    </div>
+    <div class="project-hero-media">
+      <img src="../assets/images/vawt-demo.jpg" alt="Full-scale vertical-axis wind turbine on its cart on demo day">
+      <div class="stack"><img src="../assets/images/vawt-wind-tunnel.jpg" alt="Small-scale turbine mounted in the wind tunnel"><img class="contain" src="../assets/images/vawt-power.jpg" alt="Power generated during the demo-day run"></div>
+    </div>
+  </div>
+</section>
+
+<section class="project-body"><div class="case-grid container">
+  <aside class="case-aside"><h3>Project sections</h3><ul><li><a href="#overview">Overview</a></li><li><a href="#prototype">Prototype &amp; wind tunnel</a></li><li><a href="#model">Performance model</a></li><li><a href="#optimization">Design optimization</a></li><li><a href="#build">Full-scale build</a></li><li><a href="#demo">Demo day</a></li></ul><div class="aside-tags"><span class="tag">Python</span><span class="tag">Wind Tunnel</span><span class="tag">Curve Fitting</span><span class="tag">Optimization</span><span class="tag">Laser Cutting</span></div></aside>
+  <div class="case-main">
+
+    <section class="case-section reveal" id="overview"><span class="section-no">01 · OVERVIEW</span><h2>From a 5-inch model to a 4-foot turbine.</h2><p>We chose a drag-based Savonius design over a lift-based one because it starts on its own more easily and is much less sensitive to manufacturing precision. The plan was to test a small model in the wind tunnel, turn the results into a non-dimensional model, and use that model to size the full-scale turbine, its gearing, and its electrical load.</p><p>I worked with Ethan Ho and Rudi Xiao.</p>
+      <div class="contribution-box"><h3>My contribution</h3><ul class="contribution-list"><li>Designed and laser-cut the parts for the small-scale prototype.</li><li>Ran wind-tunnel tests, both with my teammates and on my own.</li><li>Analyzed the wind-tunnel data and fitted the power-coefficient model.</li><li>Wrote the Python optimizer that chose the full-scale size, gear ratio, and load.</li><li>Helped manufacture the full-scale turbine.</li><li>Analyzed the demo-day data to estimate how fast the cart was actually moving.</li></ul></div>
+      <div class="stats-band"><div class="stat-card"><strong>6.74 W</strong><span>Peak power on demo day</span></div><div class="stat-card"><strong>34%</strong><span>Peak Cp in the wind tunnel</span></div><div class="stat-card"><strong>35 × 48 in</strong><span>Full-scale rotor</span></div></div>
+    </section>
+
+    <section class="case-section reveal" id="prototype"><span class="section-no">02 · PROTOTYPE &amp; WIND TUNNEL</span><h2>Testing the small model.</h2><p>The prototype had laser-cut acrylic frames and cardstock blades, sized at 5.2 in diameter by 5 in tall so it wouldn't block the flow in the AEROLAB wind tunnel. We swept wind speed across six electrical loads and measured rotor speed with a tachometer. Direct voltage readings failed, so I worked out voltage from the motor's datasheet constants and the measured speed, then calculated tip-speed ratio, available wind power, and extracted power.</p><p>Lower resistances gave steady power coefficients at lower tip-speed ratios, while higher resistances reached higher peaks but fell off faster. The best point was a power coefficient of about 34% at a tip-speed ratio of about 0.55, which became the target for the full-scale design.</p>
+      <div class="figure-grid"><figure class="figure"><img src="../assets/images/vawt-small-scale.jpg" alt="Hand holding the small-scale prototype turbine"><figcaption>The small-scale prototype.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/vawt-small-cad.jpg" alt="CAD of the small-scale Savonius rotor"><figcaption>CAD of the prototype rotor.</figcaption></figure></div>
+      <figure class="figure"><img class="contain" src="../assets/images/vawt-cp-tsr.jpg" alt="Mechanical power coefficient versus tip-speed ratio for six loads"><figcaption>Measured power coefficient against tip-speed ratio for each electrical load.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="model"><span class="section-no">03 · PERFORMANCE MODEL</span><h2>A model that scales with Reynolds number.</h2><p>We kept the tip-speed ratio constant between scales, but the full-size turbine runs at a much higher Reynolds number (about 120,000–240,000 at 2–4 m/s) than we could reach in the tunnel. So I fitted a model of the power coefficient that depends on both tip-speed ratio λ and Reynolds number:</p>
+      <div class="equation">C<sub>p</sub> = λ (0.116 + 25499 / Re) · exp[ −7.354 (λ − 0.414)<sup>2</sup> ]<small>Fitted to the wind-tunnel data and used to extrapolate to full scale.</small></div>
+      <figure class="figure"><img class="contain" src="../assets/images/vawt-cp-fit.jpg" alt="Fitted Cp curves, predicted versus observed, and residuals"><figcaption>Fitted curves, predicted against observed values, and residuals.</figcaption></figure>
+    </section>
+
+    <section class="case-section reveal" id="optimization"><span class="section-no">04 · DESIGN OPTIMIZATION</span><h2>Choosing size, gearing, and load.</h2><p>I derived the motor's characteristics from its datasheet: an internal resistance of 2.811 Ω, a back-EMF constant of 0.319 V·s/rad, and a no-load current that grows with speed. My Python script then tried thousands of combinations of diameter, height, gear ratio, and load resistance. For each one it found the equilibrium tip-speed ratio where the turbine's aerodynamic torque equals the motor's resisting torque, and calculated the power delivered.</p><p>Bigger turbines catch more wind, so we made ours as large as practical: 48 in tall (the length of the dowels) and 35 in across (the width of the door). For that size, the optimizer picked a 5:1 gear ratio and a 16 Ω load, predicting 2.67 W at 4 m/s with an equilibrium tip-speed ratio of 0.535.</p>
+      <div class="figure-grid"><figure class="figure"><img class="contain" src="../assets/images/vawt-optimizer.jpg" alt="Heatmap of optimized power across rotor diameter and height"><figcaption>Best predicted power across rotor sizes at 4 m/s.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/vawt-equilibrium.jpg" alt="Aerodynamic torque and generator torque versus tip-speed ratio"><figcaption>Torque balance for the final design: equilibrium at a tip-speed ratio of 0.535.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="build"><span class="section-no">05 · FULL-SCALE BUILD</span><h2>Building it big and light.</h2><p>The full-scale turbine kept the prototype's blade geometry so our scaling stayed valid. The frame used ¼ in acrylic, with ¼ in wooden dowels supporting the layers. We swapped the cardstock blades for plastic wrap to cut weight and drag.</p>
+      <div class="figure-grid"><figure class="figure"><img class="contain" src="../assets/images/vawt-full-cad.jpg" alt="CAD of the full-scale turbine with dowels"><figcaption>Full-scale CAD.</figcaption></figure><figure class="figure"><img src="../assets/images/vawt-demo.jpg" alt="Assembled full-scale turbine on demo day"><figcaption>The assembled turbine on demo day.</figcaption></figure></div>
+    </section>
+
+    <section class="case-section reveal" id="demo"><span class="section-no">06 · DEMO DAY</span><h2>2.5 times the predicted power, and why.</h2>
+      <figure class="figure portrait"><video controls muted playsinline preload="metadata" poster="../assets/images/vawt-demo-run-poster.jpg"><source src="../assets/videos/vawt-demo-run.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption>The demo-day run down the hallway.</figcaption></figure>
+      <p>The turbine peaked at 6.74 W (10.4 V across the 16 Ω load), and its best 5-second average was 5.33 W, both well above the 2.67 W prediction. The likely reason is that the cart was pushed faster than 4 m/s. Power scales with the cube of wind speed, so the peak implies about 5.4 m/s.</p><p>I checked that estimate two other ways. Timing the run on video over the 125 ft hallway gave an average of 5.44 m/s. I also ran the model backwards: from the logged motor speed, voltage, and load, it solves for the wind speed that would produce that torque. That also gave about 5–5.7 m/s. Three independent methods agreeing suggests the model scaled up well.</p>
+      <div class="figure-grid"><figure class="figure"><img class="contain" src="../assets/images/vawt-power.jpg" alt="Power generated over time during the demo run"><figcaption>Power during the run, calculated from logged voltage.</figcaption></figure><figure class="figure"><img class="contain" src="../assets/images/vawt-airspeed.jpg" alt="Estimated airspeed during the strongest part of the run"><figcaption>Airspeed estimated by running the model backwards.</figcaption></figure></div>
+    </section>
+
+  </div>
+</div></section>
+<section class="project-next"><a href="rocketry.html"><div class="project-next-inner container"><div><small>Next project</small><h2>High-Powered Rocket Structures</h2></div><span class="next-circle">→</span></div></a></section>
+
+</main>
+<footer class="footer"><div class="footer-inner container"><span>© 2026 Bernardo Nascimento</span><span>Mechanical Engineering · University of Pennsylvania</span></div></footer>
+</body></html>
